@@ -71,3 +71,7 @@ jobs:
         run: cargo test -p hotaru_http
       - name: Run hotaru_http tests (tokio,tls,compression)
         run: cargo test -p hotaru_http --features "tokio,tls,compression"
+      - name: Test Hyper HTTP/1 and HTTP/2 servers
+        run: cargo test -p hotaru_hyper --all-targets
+      - name: Test the Hyper example without native HTTP
+        run: cargo test -p hotaru --no-default-features --features hyper,trans,auto-reg --example hyper_server

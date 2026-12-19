@@ -23,6 +23,7 @@ hotaru_io_futures = { path = "../hotaru_io_futures", version = "=0.8.7", optiona
 hotaru_rt_embassy = { path = "../hotaru_rt_embassy", version = "=0.8.7", optional = true, default-features = false }
 hotaru_io_embedded = { path = "../hotaru_io_embedded", version = "=0.8.7", optional = true, default-features = false }
 hotaru_http = { path = "../hotaru_http", version = "=0.8.7", optional = true }
+hotaru_hyper = { path = "../hotaru_hyper", version = "=0.1.0", optional = true }
 ahttpm = { path = "../ahttpm", version = "=0.7.1", optional = true }
 hotaru_lib = { path = "../hotaru_lib", version = "=0.8.7", optional = true, default-features = false, features = ["url_encoding"] }
 ctor = { version = "0.4.0", optional = true }
@@ -58,6 +59,8 @@ attr = ["hotaru_trans/attr"]
 
 # HTTP/1.1 protocol stack (request/response types, codec, helpers).
 http = ["dep:hotaru_http", "dep:ahttpm", "lib"]
+# Hyper HTTP/1 and cleartext HTTP/2 servers on Tokio TCP.
+hyper = ["dep:hotaru_hyper", "tokio"]
 # Standard-library helpers (`hotaru_lib`).
 lib = ["dep:hotaru_lib"]
 # HTTPS support — implies `http`; forwards to hotaru_http's tls feature.
@@ -94,3 +97,7 @@ io_embedded = ["dep:hotaru_io_embedded"]
 name = "hotaru"
 path = "src/main.rs"
 required-features = ["cli"]
+
+[[example]]
+name = "hyper_server"
+required-features = ["hyper", "trans", "auto-reg"]

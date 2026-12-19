@@ -17,6 +17,10 @@ extern crate alloc;
 #[cfg(feature = "http")]
 pub mod http;
 
+/// Hyper-backed Tokio servers. Use `HyperAuto` for HTTP/1 and HTTP/2 on one port.
+#[cfg(feature = "hyper")]
+pub use hotaru_hyper as hyper;
+
 /// Curated re-exports for typical user code: `Server`, `Client`,
 /// `endpoint!` / `outpoint!` macros, the `Lazy`-wrapped `S*` aliases,
 /// and the core protocol traits.
@@ -109,6 +113,8 @@ pub use akari;
 pub use hotaru_core;
 #[cfg(feature = "http")]
 pub use hotaru_http;
+#[cfg(feature = "hyper")]
+pub use hotaru_hyper;
 
 pub use hotaru_trans as hrt;
 pub use hrt::call;

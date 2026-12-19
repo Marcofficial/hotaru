@@ -117,6 +117,7 @@ Default features: `trans`, `auto-reg`, `http`, `tokio`, `full_regex`, `template`
 **Protocol stack**
 
 - **`http`** *(default)*: HTTP/1.1 server, client, and message types.
+- **`hyper`** enables optional Tokio TCP servers in `hotaru::hyper`. Use `HyperAuto` for HTTP/1 and cleartext HTTP/2 prior knowledge on one port. Try `cargo run -p hotaru --features hyper --example hyper_server` from the workspace root.
 - **`tokio`** *(default)*: Tokio runtime and TCP I/O.
 - **`https`**: TLS/HTTPS support; enables `http`.
 - **`http_compression`**: Optional gzip, deflate, brotli, and zstd body codecs; enables `http`.
